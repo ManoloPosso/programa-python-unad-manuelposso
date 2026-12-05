@@ -1,0 +1,65 @@
+# ==========================================
+# Programa: Gestión de Promociones del Menú - Restaurante
+# Lenguaje: Python
+# Nombre del estudiante: Manuel Francisco Posso Perez
+# Grupo: 213022_551
+# Programa: Ingenieria en Sistemas
+# Código Fuente: Autoría propia
+# ==========================================
+
+# Definición de constantes de negocio
+CATEGORIA_OBJETIVO = "Platos Fuertes"
+UMBRAL_PRECIO = 30000.0
+PORCENTAJE_DESCUENTO = 0.15  # 15%
+
+# Matriz del menú: [Nombre del producto, Categoría, Precio base]
+menu_restaurante = [
+    ["Lomo al Trapo", "Platos Fuertes", 45000.0],
+    ["Salmón a la Parrilla", "Platos Fuertes", 42000.0],
+    ["Pechuga Gratinada", "Platos Fuertes", 26000.0],
+    ["Ceviche Mixto", "Entradas", 24000.0],
+    ["Empanadas Criollas", "Entradas", 12000.0],
+    ["Limonada de Coco", "Bebidas", 11000.0],
+    ["Tiramisú Artesanal", "Postres", 16000.0]
+]
+
+
+def calcular_precio_final(producto, categoria_obj, umbral, descuento):
+    """
+    Calcula el precio final de un producto aplicando un descuento
+    si pertenece a la categoría objetivo y supera el umbral de precio.
+    """
+    nombre, categoria, precio_base = producto
+
+    if categoria.lower() == categoria_obj.lower() and precio_base > umbral:
+        precio_final = precio_base * (1 - descuento)
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+
+def mostrar_menu_promociones(matriz_menu):
+    """Recorre la matriz del menú y muestra los precios base y finales."""
+    print("==================================================================")
+    print("               REPORTE DE PROMOCIONES DEL MENÚ                    ")
+    print(f" Promoción: 15% DTO en '{CATEGORIA_OBJETIVO}' > ${UMBRAL_PRECIO:,.0f}")
+    print("==================================================================")
+    print(f"{'Producto':<25} | {'Precio Base':<15} | {'Precio Final':<15}")
+    print("-" * 66)
+
+    for producto in matriz_menu:
+        nombre = producto[0]
+        precio_base = producto[2]
+        precio_final = calcular_precio_final(
+            producto, CATEGORIA_OBJETIVO, UMBRAL_PRECIO, PORCENTAJE_DESCUENTO
+        )
+
+        print(f"{nombre:<25} | ${precio_base:>13,.2f} | ${precio_final:>13,.2f}")
+
+    print("==================================================================")
+
+
+# Ejecución principal
+if __name__ == "__main__":
+    mostrar_menu_promociones(menu_restaurante)
